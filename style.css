@@ -1,0 +1,45 @@
+    body{
+        height: 4000px;
+        scroll-behavior: smooth;
+    }
+
+    *{
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+    }
+    .scroll{
+        position: fixed;
+        right: 30px;
+        bottom: 0px;
+        background-color: crimson;
+        width: 50px;
+        height: 50px;
+        border-radius: 10px;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        visibility: hidden;
+        opacity: 0;
+        transition: all 0.3s ease;
+    }
+    .scroll a{
+        color: #fff;
+    }
+    .scroll.scroll_active{
+        bottom: 30px;
+        transition: all 0.3s ease;
+        visibility: visible;
+        opacity: 1;
+    }
+   .progressBar{
+    position: fixed;
+    height: 5px;
+    width: 0%;
+    background-color: red;
+    top: 0;
+   } 
+   

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>scroll</title>
+</head>
+<link rel="stylesheet" href="./style.css">
+
+<body>
+
+    <div class="progressBar"></div>
+
+    <nav id="nav"></nav>
+
+    <div class="scroll">
+        <a href="#nav"><iconify-icon icon="bxs:up-arrow" width="30" height="30"></iconify-icon></a>
+    </div>
+
+    <script>
+        let scroll = document.querySelector('.scroll');
+        window.addEventListener('scroll', function () {
+            let topToBottomRange = window.scrollY;
+            if (topToBottomRange > 300) {
+                scroll.classList.add('scroll_active');
+            } else {
+                scroll.classList.remove('scroll_active');
+            }
+        });
+
+        let body = document.querySelector('body');
+        let progressBar = document.querySelector('.progressBar'); 
+
+        window.addEventListener('scroll', function(){
+            let totalScrollHeight = body.clientHeight - window.innerHeight;
+            let topToBottomRange = window.scrollY;
+
+            let result = Math.round((100 * topToBottomRange / totalScrollHeight));
+
+            progressBar.style.width = result + '%';
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.0/dist/iconify-icon.min.js"></script>
+</body>
+
+</html>
